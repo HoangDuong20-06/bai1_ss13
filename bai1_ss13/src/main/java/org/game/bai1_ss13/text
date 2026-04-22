@@ -1,0 +1,18 @@
+1. Tại sao thiếu hibernate.dialect lại khiến Hibernate không thể khởi động?
+Mỗi hệ quản trị cơ sở dữ liệu (DBMS) như MySQL, PostgreSQL hay Oracle đều có các biến thể ngôn ngữ SQL riêng (ví dụ: cách phân trang,
+kiểu dữ liệu, các hàm đặc thù).
+
+Hibernate Dialect đóng vai trò là "người thông dịch". Nếu không có thuộc tính này, Hibernate sẽ không biết phải tạo ra các câu lệnh SQL
+theo chuẩn của hệ thống nào để giao tiếp với Database.
+
+Lỗi Hibernate Dialect must be explicitly set xuất hiện vì Hibernate từ chối "đoán" bừa để tránh sai sót trong quá trình truy vấn dữ liệu.
+
+2. Thuộc tính nào giúp Hibernate tự động tạo bảng?
+Đó chính là thuộc tính hibernate.hbm2ddl.auto.
+Các giá trị phổ biến bao gồm:
+
+update: Tự động cập nhật cấu trúc bảng (thêm cột) mà không xóa dữ liệu cũ.
+
+create: Luôn tạo mới bảng khi khởi động (xóa dữ liệu cũ).
+
+create-drop: Tạo bảng khi chạy và xóa bảng khi tắt ứng dụng.
